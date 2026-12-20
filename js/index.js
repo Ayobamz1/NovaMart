@@ -67,3 +67,15 @@ categoryButtons.forEach((button) => {
     filterByCategory(category);
   };
 });
+
+const filterByAll = (category) => {
+  selectedCategory = category;
+
+  let filteredProducts = products.filter((product) => {
+    if (selectedCategory === "all") {
+      return true;
+    }
+
+    return product.name === searchInput return product.category === selectedCategory
+  })
+}
