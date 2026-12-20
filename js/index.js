@@ -34,9 +34,7 @@ const searchProducts = () => {
   displayProducts(filteredProducts);
 };
 
-searchInput.oninput = searchProducts;
-
-let categoryButtons = document.querySelectorAll(".category-btn");
+searchInput.oninput = filterProducts;
 
 let selectedCategory = "all";
 
@@ -50,9 +48,11 @@ const filterByCategory = (category) => {
 
     return product.category === selectedCategory;
   });
-
+  
   displayProducts(filteredProducts);
 };
+
+let categoryButtons = document.querySelectorAll(".category-btn");
 
 categoryButtons.forEach((button) => {
   button.onclick = function () {
@@ -64,18 +64,22 @@ categoryButtons.forEach((button) => {
 
     let category = button.getAttribute("data-category");
 
-    filterByCategory(category);
+    selectedCategory = category;
+    filterProducts();
   };
 });
 
-const filterByAll = (category) => {
-  selectedCategory = category;
+
+const filterProducts = () => {
+  let searchValue = searchInput.value.toLowerCase();
 
   let filteredProducts = products.filter((product) => {
-    if (selectedCategory === "all") {
-      return true;
-    }
+    return (
+      (selectedCategory === "all" || product.category === selectedCategory) &&
+      product.name.toLowerCase().includes(searchValue)
+    );
 
-    return product.name === searchInput return product.category === selectedCategory
   })
+
+  displayProducts(filteredProducts)
 }
