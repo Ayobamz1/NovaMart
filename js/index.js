@@ -72,7 +72,7 @@ const addToCart = (productId) => {
   });
 
   if (existingProduct) {
-    existingPorduct.quantity += 1;
+    existingProduct.quantity += 1;
   } else {
     let newCartItem = {
       id: selectedProduct.id,
@@ -81,5 +81,9 @@ const addToCart = (productId) => {
       image: selectedProduct.image,
       quantity: 1
     }
+
+    cart.push(newCartItem)
   }
+
+  let localSave = localStorage.setItem("cart", JSON.stringify(cart))
 }
