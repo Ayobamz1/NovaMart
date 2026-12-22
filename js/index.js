@@ -60,4 +60,26 @@ categoryButtons.forEach((button) => {
   };
 });
 
+let cart = [];
 
+const addToCart = (productId) => {
+  let selectedProduct = products.find((product) => {
+    return product.id === productId
+  });
+
+  let existingProduct = cart.find((item) => {
+    return item.id === selectedProduct.id;
+  });
+
+  if (existingProduct) {
+    existingPorduct.quantity += 1;
+  } else {
+    let newCartItem = {
+      id: selectedProduct.id,
+      name: selectedProduct.name,
+      price: selectedProduct.price,
+      image: selectedProduct.image,
+      quantity: 1
+    }
+  }
+}
