@@ -15,24 +15,36 @@ const displayCart = () => {
     cart.forEach((item) => {
       let itemTotal = item.price * item.quantity;
       cartItems.innerHTML += `
-    <div class="product-card">
-        <div class="product-image">
-            <img src="${item.image}" alt="${item.name}" />
-        </div>
-        <div class="product-info">
-            <h3>${item.name}</h3>
-            <p class="product-price">₦${item.price.toLocaleString()}</p>
-     
-        <div class="quantity-controls">
-            <button onclick="decreaseQuantity(${item.id})">−</button>
-            <span>${item.quantity}</span>
-            <button onclick="increaseQuantity(${item.id})">+</button>
-        </div>
-            <p>Item Total: ₦${itemTotal.toLocaleString()}</p>
+  <div class="cart-item">
 
-            <button onclick="removeItem(${item.id})">Remove Item</button>
-        </div>
-    </div>`;
+    <div class="cart-product">
+      <img src="${item.image}" alt="${item.name}">
+
+      <div class="cart-product-info">
+        <h3>${item.name}</h3>
+        <p>${item.category || ""}</p>
+        <button onclick="removeItem(${item.id})">
+          Remove
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-price">
+      ₦${item.price.toLocaleString()}
+    </div>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQuantity(${item.id})">−</button>
+      <span>${item.quantity}</span>
+      <button onclick="increaseQuantity(${item.id})">+</button>
+    </div>
+
+    <div class="cart-item-total">
+      ₦${itemTotal.toLocaleString()}
+    </div>
+
+  </div>
+`;
     });
   }
 };
@@ -40,36 +52,36 @@ const displayCart = () => {
 displayCart();
 
 const increaseQuantity = (productId) => {
-    let selectedItem = cart.find((item) => {
-        return item.id === productId;
-    })
+  let selectedItem = cart.find((item) => {
+    return item.id === productId;
+  });
 
-    selectedItem.quantity += 1;
+  selectedItem.quantity += 1;
 
-    localStorage.setItem("cart", JSON.stringify(cart))
-    displayCart()
-}
+  localStorage.setItem("cart", JSON.stringify(cart));
+  displayCart();
+};
 
 const decreaseQuantity = (productId) => {
-    let selectedItem = cart.find((item) => {
-        return item.id === productId
-    })
+  let selectedItem = cart.find((item) => {
+    return item.id === productId;
+  });
 
-    if (selectedItem.quantity > 1) {
-        selectedItem.quantity -=1;
-    }
+  if (selectedItem.quantity > 1) {
+    selectedItem.quantity -= 1;
+  }
 
-    localStorage.setItem("cart", JSON.stringify(cart))
-    displayCart()
-}
+  localStorage.setItem("cart", JSON.stringify(cart));
+  displayCart();
+};
 
 const removeItem = (productId) => {
-    let remove = cart.findIndex(item => {
-        return item.id = productId;
-    })
+  let removeIndex = cart.findIndex((item) => {
+    return item.id === productId;
+  });
 
-    cart.splice(remove, 1);
+  cart.splice(removeIndex, 1);
 
-    localStorage.setItem("cart", JSON.stringify(cart));
-    displayCart();
-}
+  localStorage.setItem("cart", JSON.stringify(cart));
+  displayCart();
+};
