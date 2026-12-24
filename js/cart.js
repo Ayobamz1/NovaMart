@@ -63,4 +63,13 @@ const decreaseQuantity = (productId) => {
     displayCart()
 }
 
-const 
+const removeItem = (productId) => {
+    let remove = cart.findIndex(item => {
+        return item.id = productId;
+    })
+
+    cart.splice(remove, 1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
