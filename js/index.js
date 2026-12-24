@@ -60,7 +60,7 @@ categoryButtons.forEach((button) => {
   };
 });
 
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const addToCart = (productId) => {
   let selectedProduct = products.find((product) => {
@@ -85,5 +85,19 @@ const addToCart = (productId) => {
     cart.push(newCartItem)
   }
 
-  let localSave = localStorage.setItem("cart", JSON.stringify(cart))
+  localStorage.setItem("cart", JSON.stringify(cart))
+  updateCartCount();
 }
+
+let cartBadge = document.getElementById("cart-count");
+const updateCartCount = () => {
+  let totalQuantity = 0;
+
+  cart.forEach((item) => {
+    totalQuantity += item.quantity;
+
+  })
+  cartBadge.textContent = totalQuantity;
+}
+
+updateCartCount();
