@@ -22,7 +22,12 @@ const displayCart = () => {
         <div class="product-info">
             <h3>${item.name}</h3>
             <p class="product-price">₦${item.price.toLocaleString()}</p>
-            <p class="product-quantity">Quantity: ${item.quantity}</p>
+     
+        <div class="quantity-controls">
+            <button onclick="decreaseQuantity(${item.id})">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="increaseQuantity(${item.id})">+</button>
+        </div>
             <p>Item Total: ₦${itemTotal.toLocaleString()}</p>
 
             <button onclick="removeItem(${item.id})">Remove Item</button>
@@ -33,3 +38,29 @@ const displayCart = () => {
 };
 
 displayCart();
+
+const increaseQuantity = (productId) => {
+    let selectedItem = cart.find((item) => {
+        return item.id === productId;
+    })
+
+    selectedItem.quantity += 1;
+
+    localStorage.setItem("cart", JSON.stringify(cart))
+    displayCart()
+}
+
+const decreaseQuantity = (productId) => {
+    let selectedItem = cart.find((item) => {
+        return item.id === productId
+    })
+
+    if (selectedItem.quantity > 1) {
+        selectedItem.quantity -=1;
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart))
+    displayCart()
+}
+
+const 
