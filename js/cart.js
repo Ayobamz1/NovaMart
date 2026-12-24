@@ -5,15 +5,28 @@ let emptyCart = document.getElementById("empty-cart");
 let cartCount = document.getElementById("cart-count");
 
 const displayCart = () => {
-    cartItems.innerHTML = "";
+  cartItems.innerHTML = "";
 
-    if (cart.length === 0) {
-        emptyCart.style.display = "block";
-    } else {
-        emptyCart.style.display = "none";
+  if (cart.length === 0) {
+    emptyCart.style.display = "block";
+  } else {
+    emptyCart.style.display = "none";
 
-        cart.forEach(item => {
-            
-        });
-    }
-}
+    cart.forEach((item) => {
+      cartItems.innerHTML += `
+    <div class="product-card">
+        <div class="product-image">
+            <img src="${item.image}" alt="${item.name}" />
+        </div>
+        <div class="product-info">
+            <p class="product-category">${item.category}</p>
+            <h3>${item.name}</h3>
+            <p class="product-price">₦${item.price.toLocaleString()}</p>
+
+            <button onclick="addToCart(${item.id})">Add to Cart</button>
+        </div>
+    </div>`;
+    });
+  }
+};
+
