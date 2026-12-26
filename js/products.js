@@ -76,4 +76,20 @@ let products = [
     category: "accessories",
     image: "images/perfumes.jpg",
   },
+
+  {
+    id: 11,
+    name: "Fast Charging Power Bank",
+    price: 35000,
+    category: "electronics",
+    image: "images/powerbank.jpg",
+  },
+  
+  {
+    id: 12,
+    name: "Travel Backpack",
+    price: 42000,
+    category: "fashion",
+    image: "images/backpack.jpg",
+  },
 ];
