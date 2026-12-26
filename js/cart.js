@@ -116,3 +116,15 @@ const removeItem = (productId) => {
   localStorage.setItem("cart", JSON.stringify(cart));
   displayCart();
 };
+
+let clearCartBtn = document.getElementById("clear-cart");
+
+const clearCart = () => {
+  cart.splice(0, cart.length);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  displayCart();
+}
+
+clearCartBtn.onclick = clearCart;
