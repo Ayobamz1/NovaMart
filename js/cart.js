@@ -4,6 +4,24 @@ let cartItems = document.getElementById("cart-items");
 let emptyCart = document.getElementById("empty-cart");
 let cartCount = document.getElementById("cart-count");
 
+let cartSubtotal = document.getElementById("cart-subtotal");
+let cartTotal = document.getElementById("cart-total");
+
+const updateCartSummary = () => {
+  let subtotal = 0;
+  let totalQuantity = 0;
+
+  cart.forEach((item) => {
+    subtotal += item.price * item.quantity;
+    totalQuantity += item.quantity;
+  });
+
+  cartCount.textContent = `${totalQuantity} Items`;
+
+  cartSubtotal.textContent = `₦${subtotal.toLocaleString()}`;
+  cartTotal.textContent = `₦${subtotal.toLocaleString()}`;
+};
+
 const displayCart = () => {
   cartItems.innerHTML = "";
 
@@ -47,6 +65,8 @@ const displayCart = () => {
 `;
     });
   }
+
+  updateCartSummary();
 };
 
 displayCart();
@@ -55,6 +75,10 @@ const increaseQuantity = (productId) => {
   let selectedItem = cart.find((item) => {
     return item.id === productId;
   });
+
+  if (!selectedItem) {
+    return;
+  }
 
   selectedItem.quantity += 1;
 
@@ -67,6 +91,9 @@ const decreaseQuantity = (productId) => {
     return item.id === productId;
   });
 
+  if (!selectedItem) {
+    return;
+  }
   if (selectedItem.quantity > 1) {
     selectedItem.quantity -= 1;
   }
@@ -79,6 +106,10 @@ const removeItem = (productId) => {
   let removeIndex = cart.findIndex((item) => {
     return item.id === productId;
   });
+
+  if (removeIndex === -1) {
+    return;
+  }
 
   cart.splice(removeIndex, 1);
 
