@@ -22,6 +22,41 @@ const updateCartSummary = () => {
   cartTotal.textContent = `₦${subtotal.toLocaleString()}`;
 };
 
+let confirmModal = document.getElementById("confirm-modal");
+let modalTitle = document.getElementById("modal-title");
+let modalMessage = document.getElementById("modal-message");
+
+let confirmAction = document.getElementById("confirm-action");
+let cancelAction = document.getElementById("cancel-action");
+let closeModal = document.getElementById("close-modal");
+
+let pendingAction = null;
+
+const openConfirmModal = (title, message, action) => {
+  modalTitle.textContent = title;
+  modalMessage.textContent = message;
+
+  pendingAction = action;
+
+  confirmModal.style.display = "flex";
+};
+
+const closeConfirmModal = () => {
+  confirmModal.style.display = "none";
+  pendingAction = null;
+};
+
+confirmAction.onclick = () => {
+  if (pendingAction) {
+    pendingAction();
+  }
+
+  closeConfirmModal();
+};
+
+cancelAction.onclick = closeConfirmModal;
+closeModal.onclick = closeConfirmModal;
+
 const displayCart = () => {
   cartItems.innerHTML = "";
 
@@ -103,18 +138,24 @@ const decreaseQuantity = (productId) => {
 };
 
 const removeItem = (productId) => {
-  let removeIndex = cart.findIndex((item) => {
-    return item.id === productId;
-  });
+  openConfirmModal(
+    "Remove Item?",
+    "Are you sure you want to remove this item from your cart?",
+    () => {
+      let removeIndex = cart.findIndex((item) => {
+        return item.id === productId;
+      });
 
-  if (removeIndex === -1) {
-    return;
-  }
+      if (removeIndex === -1) {
+        return;
+      }
 
-  cart.splice(removeIndex, 1);
+      cart.splice(removeIndex, 1);
 
-  localStorage.setItem("cart", JSON.stringify(cart));
-  displayCart();
+      localStorage.setItem("cart", JSON.stringify(cart));
+      displayCart();
+    }
+  );
 };
 
 let clearCartBtn = document.getElementById("clear-cart");
@@ -127,4 +168,11 @@ const clearCart = () => {
   displayCart();
 }
 
-clearCartBtn.onclick = clearCart;
+clearCartBtn.onclick = () => {
+  openConfirmModal(
+    "Clear Cart?",
+    "Are you sure you want to remove all items from your cart?",
+    clearCart
+  );
+};
+
