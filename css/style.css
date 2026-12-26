@@ -2751,3 +2751,23 @@ a {
   background: #f1efeb;
   color: #24231f;
 }
+
+#finish-order {
+  width: 100%;
+  padding: 15px 20px;
+  margin-top: 25px;
+  background: #222222;
+  color: #ffffff;
+  border: 1px solid #222222;
+  border-radius: 5px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#finish-order:hover {
+  background: #ffffff;
+  color: #222222;
+}

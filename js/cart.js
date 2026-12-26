@@ -57,6 +57,67 @@ confirmAction.onclick = () => {
 cancelAction.onclick = closeConfirmModal;
 closeModal.onclick = closeConfirmModal;
 
+let checkoutBtn = document.getElementById("checkout-btn");
+
+let orderModal = document.getElementById("order-modal");
+let orderMessage = document.getElementById("order-message");
+let orderSummary = document.getElementById("order-summary");
+let finishOrder = document.getElementById("finish-order");
+
+const checkout = () => {
+  if (cart.length === 0) {
+    openConfirmModal(
+      "Empty Cart",
+      "Please add products to your cart before checking out.",
+      () => {},
+    );
+
+    return;
+  }
+
+  let orderTotal = 0;
+  let summaryHTML = "";
+
+  cart.forEach((item) => {
+    let itemTotal = item.price * item.quantity;
+
+    orderTotal += itemTotal;
+
+    summaryHTML += `
+      <p>
+        ${item.name} × ${item.quantity}
+        — ₦${itemTotal.toLocaleString()}
+      </p>`;
+  });
+
+  orderSummary.innerHTML = summaryHTML;
+
+  orderMessage.textContent = `Your order total is ₦${orderTotal.toLocaleString()}.`;
+
+  orderModal.style.display = "flex";
+};
+
+checkoutBtn.onclick = checkout;
+
+finishOrder.onclick = () => {
+  cart = [];
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  orderModal.style.display = "none";
+
+  displayCart();
+};
+
+
+
+
+
+
+
+
+
+
 const displayCart = () => {
   cartItems.innerHTML = "";
 
@@ -154,7 +215,7 @@ const removeItem = (productId) => {
 
       localStorage.setItem("cart", JSON.stringify(cart));
       displayCart();
-    }
+    },
   );
 };
 
@@ -166,13 +227,12 @@ const clearCart = () => {
   localStorage.setItem("cart", JSON.stringify(cart));
 
   displayCart();
-}
+};
 
 clearCartBtn.onclick = () => {
   openConfirmModal(
     "Clear Cart?",
     "Are you sure you want to remove all items from your cart?",
-    clearCart
+    clearCart,
   );
 };
-
