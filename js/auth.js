@@ -191,4 +191,4 @@ let userGreeting = document.getElementById("user-greeting");
 
 if (userGreeting && currentUser) {
   userGreeting.textContent = `Welcome, ${currentUser.name}`;
-}
+};
