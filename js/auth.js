@@ -100,7 +100,7 @@ const signIn = () => {
     return;
   }
 
-  let foundUser = users.find(function (user) {
+  let foundUser = users.find((user) => {
     return user.email === emailValue && user.password === passwordValue;
   });
 

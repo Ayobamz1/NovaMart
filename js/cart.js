@@ -1,4 +1,6 @@
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let activeAccount = JSON.parse(localStorage.getItem("currentUser"));
+let cartStorageKey = "cart_" + activeAccount.email;
+let cart = JSON.parse(localStorage.getItem(cartStorageKey)) || [];
 
 let cartItems = document.getElementById("cart-items");
 let emptyCart = document.getElementById("empty-cart");
@@ -102,7 +104,7 @@ checkoutBtn.onclick = checkout;
 finishOrder.onclick = () => {
   cart = [];
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
 
   orderModal.style.display = "none";
 
@@ -169,7 +171,7 @@ const increaseQuantity = (productId) => {
 
   selectedItem.quantity += 1;
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
   displayCart();
 };
 
@@ -185,7 +187,7 @@ const decreaseQuantity = (productId) => {
     selectedItem.quantity -= 1;
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
   displayCart();
 };
 
@@ -204,7 +206,7 @@ const removeItem = (productId) => {
 
       cart.splice(removeIndex, 1);
 
-      localStorage.setItem("cart", JSON.stringify(cart));
+      localStorage.setItem(cartStorageKey, JSON.stringify(cart));
       displayCart();
     },
   );
@@ -215,7 +217,7 @@ let clearCartBtn = document.getElementById("clear-cart");
 const clearCart = () => {
   cart.splice(0, cart.length);
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
 
   displayCart();
 };
