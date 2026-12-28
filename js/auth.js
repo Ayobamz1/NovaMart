@@ -27,17 +27,16 @@ let signinText = document.getElementById("signin-text");
 
 // SIGN UP FUNCTION
 const signUp = () => {
-  
   let fullname = document.getElementById("fullname").value.trim();
   let email = document
     .getElementById("signup-email")
     .value.trim()
     .toLowerCase();
-    let password = signupPassword.value;
-    let confirmPasswordValue = confirmPassword.value;
+  let password = signupPassword.value;
+  let confirmPasswordValue = confirmPassword.value;
 
-    signupMessage.textContent = "";
-    
+  signupMessage.textContent = "";
+
   if (password.length < 6) {
     signupMessage.textContent = "Password must contain at least 6 characters.";
     return;
@@ -165,6 +164,6 @@ let currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
 let currentPage = window.location.pathname.split("/").pop();
 
-if ((currentPage === "" || currentPage === "index.html" || currentPage === "cart.html" && !currentUser)) {
-  window.location.replace("login.html")
-}
+if ((currentPage === "" || currentPage === "index.html" || currentPage === "cart.html") && !currentUser) {
+  window.location.replace("login.html");
+};
