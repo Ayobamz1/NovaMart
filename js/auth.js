@@ -154,10 +154,28 @@ if (loginForm) {
 }
 
 // LOG OUT
-function logout() {
+const logout = () => {
   localStorage.removeItem("currentUser");
   window.location.href = "login.html";
 }
+
+// const logout = () => {
+//   localStorage.removeItem("currentUser");
+//   window.location.replace("login.html")
+// }
+
+// LOGOUT BUTTON
+let logoutBtn = document.getElementById("logout-btn");
+
+if (logoutBtn) {
+  logoutBtn.onclick = () => {
+    logout();
+  }
+}
+
+// const logoutBtn = document.getElementById("logout-btn");
+// logoutBtn?.addEventListener("click", logout)
+
 
 // PAGE PROTECTION
 let currentUser = JSON.parse(localStorage.getItem("currentUser"));
