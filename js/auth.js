@@ -159,3 +159,12 @@ function logout() {
   localStorage.removeItem("currentUser");
   window.location.href = "login.html";
 }
+
+// PAGE PROTECTION
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+let currentPage = window.location.pathname.split("/").pop();
+
+if ((currentPage === "" || currentPage === "index.html" || currentPage === "cart.html" && !currentUser)) {
+  window.location.replace("login.html")
+}
