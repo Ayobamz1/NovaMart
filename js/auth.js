@@ -47,7 +47,7 @@ const signUp = () => {
     return;
   }
 
-  let existingUser = users.find(function (user) {
+  let existingUser = users.find((user) => {
     return user.email === email;
   });
 

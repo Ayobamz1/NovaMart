@@ -83,13 +83,14 @@ const addToCart = (productId) => {
       name: selectedProduct.name,
       price: selectedProduct.price,
       image: selectedProduct.image,
+      category: selectedProduct.category,
       quantity: 1
     }
 
     cart.push(newCartItem)
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
   updateCartCount();
 }
 
