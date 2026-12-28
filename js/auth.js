@@ -1,4 +1,3 @@
-// GET REGISTERED USERS
 let users = JSON.parse(localStorage.getItem("users")) || [];
 
 // SIGNUP ELEMENTS
@@ -90,19 +89,6 @@ if (toggleSignupPassword) {
   };
 }
 
-// SHOW / HIDE CONFIRM PASSWORD
-if (toggleConfirmPassword) {
-  toggleConfirmPassword.onclick = () => {
-    if (confirmPassword.type === "password") {
-      confirmPassword.type = "text";
-      toggleConfirmPassword.textContent = "Hide";
-    } else {
-      confirmPassword.type = "password";
-      toggleConfirmPassword.textContent = "Show";
-    }
-  };
-}
-
 // LOGIN FUNCTION
 const signIn = () => {
   let emailValue = loginEmail.value.trim().toLowerCase();
@@ -152,6 +138,7 @@ if (togglePassword) {
     }
   };
 }
+
 // CONNECT FORMS
 if (signupForm) {
   signupForm.onsubmit = (event) => {

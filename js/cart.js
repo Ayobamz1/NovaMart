@@ -109,15 +109,6 @@ finishOrder.onclick = () => {
   displayCart();
 };
 
-
-
-
-
-
-
-
-
-
 const displayCart = () => {
   cartItems.innerHTML = "";
 
