@@ -185,3 +185,10 @@ let currentPage = window.location.pathname.split("/").pop();
 if ((currentPage === "" || currentPage === "index.html" || currentPage === "cart.html") && !currentUser) {
   window.location.replace("login.html");
 };
+
+// USER GREETING
+let userGreeting = document.getElementById("user-greeting");
+
+if (userGreeting && currentUser) {
+  userGreeting.textContent = `Welcome, ${currentUser.name}`;
+}
