@@ -9,6 +9,9 @@ let cartCount = document.getElementById("cart-count");
 let cartSubtotal = document.getElementById("cart-subtotal");
 let cartTotal = document.getElementById("cart-total");
 
+let deliveryFee = document.getElementById("delivery-fee");
+let cartDiscount = document.getElementById("cart-discount");
+
 const updateCartSummary = () => {
   let subtotal = 0;
   let totalQuantity = 0;
@@ -18,10 +21,16 @@ const updateCartSummary = () => {
     totalQuantity += item.quantity;
   });
 
+  let delivery = 0;
+  let discount = 0;
+  let total = subtotal + delivery - discount;
+
   cartCount.textContent = `${totalQuantity} Items`;
 
   cartSubtotal.textContent = `₦${subtotal.toLocaleString()}`;
-  cartTotal.textContent = `₦${subtotal.toLocaleString()}`;
+  deliveryFee.textContent = `₦${delivery.toLocaleString()}`;
+  cartDiscount.textContent = `₦${discount.toLocaleString()}`;
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
 };
 
 let confirmModal = document.getElementById("confirm-modal");
